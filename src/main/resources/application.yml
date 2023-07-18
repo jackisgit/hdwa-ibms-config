@@ -1,18 +1,16 @@
-
-
 defaultDs:
   string:
-    url: ${user.datasource.url}
-    username: ${user.datasource.username}
-    password: ${user.datasource.password}
-    driverClassName: ${user.datasource.driver}
-    connection-init-sqls: ${user.datasource.connection}
-    validationQuery: ${user.datasource.vaildQuery}
+    url: ${config.datasource.url}
+    username: ${config.datasource.username}
+    password: ${config.datasource.password}
+    driverClassName: ${config.datasource.driver}
+    connection-init-sqls: ${config.datasource.connection}
+    validationQuery: ${config.datasource.vaildQuery}
     filters: stat
   int:
-    initialSize: ${user.datasource.minSize}
-    minIdle: ${user.datasource.minSize}
-    maxActive: ${user.datasource.maxSize}
+    initialSize: ${config.datasource.minSize}
+    minIdle: ${config.datasource.minSize}
+    maxActive: ${config.datasource.maxSize}
     maxPoolPreparedStatementPerConnectionSize: 20
   long:
     maxWait: 60000
@@ -20,7 +18,7 @@ defaultDs:
     minEvictableIdleTimeMillis: 300000
   boolean:
     testWhileIdle: true
-    testOnBorrow: ${user.datasource.testOnBorrow}
+    testOnBorrow: ${config.datasource.testOnBorrow}
     testOnReturn: false
     poolPreparedStatements: true
 

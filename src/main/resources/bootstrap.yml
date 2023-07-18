@@ -5,7 +5,7 @@ server:
 
 spring:
   application:
-    name: jpaas-demo
+    name: hdwa-ibms-config
 
 
 # 配置 prometheus
