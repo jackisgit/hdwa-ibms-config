@@ -39,10 +39,6 @@ public class DictType extends BaseExtEntity<java.lang.String> {
     //ID_
     @TableId(value = "ID_", type = IdType.INPUT)
     private String id;
-    //
-//    //公司ID
-//    @TableField(value = "COMPANY_ID_")
-//    private String companyId;
     //创建用户
     @TableField(value = "CREATE_BY_NAME")
     private String createByName;

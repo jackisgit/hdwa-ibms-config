@@ -4,10 +4,10 @@
     <variables>
         <variable name="developer" value="cgd"/>
         <variable name="company" value="万达"/>
-        <variable name="system" value="dict"/>
+        <variable name="system" value="config"/>
         <variable name="domain" value="com.redxun"/>
         <variable name="email" value=""/>
-        <variable name="apiProject" value="api-dict"/>
+        <variable name="apiProject" value="api-config"/>
         <variable name="javaProject" value=""/>
 <!--        <variable name="frontProject" value="jpaas-web/jpaas-vue"/>-->
     </variables>
@@ -82,8 +82,8 @@
 <!--        <variable name="packageName" value="岗位精细化管理"></variable>-->
 <!--    </table>-->
 
-    <table tableName="w_dict_type">
-        <variable name="class" value="DictType"/>
+    <table tableName="w_dict_data">
+        <variable name="class" value="DictData"/>
         <variable name="package" value="core"/>
         <variable name="packageName" value="数据字典"></variable>
     </table>

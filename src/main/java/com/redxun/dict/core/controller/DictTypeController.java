@@ -19,9 +19,9 @@ import java.util.List;
 
 @Slf4j
 @RestController
-@RequestMapping("/dict/core/dictType")
+@RequestMapping("/config/core/dictType")
 @Api(tags = "字典类型")
-@ClassDefine(title = "字典类型",alias = "DictTypeController",path = "/dict/core/dictType",packages = "core",packageName = "子系统名称")
+@ClassDefine(title = "字典类型",alias = "DictTypeController",path = "/config/core/dictType",packages = "core",packageName = "子系统名称")
 public class DictTypeController extends BaseController<DictType> {
 
 @Autowired

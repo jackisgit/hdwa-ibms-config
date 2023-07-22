@@ -16,7 +16,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 /**
- * @author yjy
+ * @Description:数据字典服务
+ * @author cgd
+ * @date 2023/7/22 2:30 PM
  */
 @EnableDiscoveryClient
 @EnableTransactionManagement
@@ -24,10 +26,10 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 @EnableFeignClients
 @SpringBootApplication
 @EnableBinding({LogOutput.class, ErrLogOutput.class, MsgOutput.class})
-public class JpaasDemoApplication {
+public class DictDataApplication {
     public static void main(String[] args) {
         System.setProperty("nacos.logging.default.config.enabled","false");
-        SpringApplication springApplication = new SpringApplication(JpaasDemoApplication.class);
+        SpringApplication springApplication = new SpringApplication(DictDataApplication.class);
         //启动完成后执行授权接口监听器。
         springApplication.run(args);
     }

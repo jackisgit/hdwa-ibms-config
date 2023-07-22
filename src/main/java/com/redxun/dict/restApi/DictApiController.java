@@ -1,4 +1,4 @@
-package com.redxun.dict.controller;
+package com.redxun.dict.restApi;
 
 import com.redxun.common.annotation.ClassDefine;
 import com.redxun.common.annotation.MethodDefine;
