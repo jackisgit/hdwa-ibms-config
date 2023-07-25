@@ -53,10 +53,10 @@ redxun:
   #聚合文档
   swagger:
     enabled: true
-    title: demo项目
-    description: demo接口文档
+    title: 机电通用配置服务
+    description: 机电通用配置服务接口文档
     version: 1.0
-    base-package: com.redxun.user.core.controller
+    base-package: com.redxun.dict.core.controller
   cache-manager:
     configs:
       - key: menu

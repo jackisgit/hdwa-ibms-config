@@ -1,0 +1,83 @@
+
+package com.redxun.dict.core.controller;
+
+import com.alibaba.fastjson.JSONObject;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.redxun.common.annotation.ClassDefine;
+import com.redxun.common.annotation.MethodDefine;
+import com.redxun.common.annotation.ParamDefine;
+import com.redxun.common.base.db.BaseService;
+import com.redxun.common.constant.HttpMethodConstants;
+import com.redxun.common.utils.ExceptionUtil;
+import com.redxun.dict.core.entity.ConfigDictionary;
+import com.redxun.dict.core.entity.DictData;
+import com.redxun.dict.core.service.ConfigDictionaryServiceImpl;
+import com.baomidou.mybatisplus.core.toolkit.ObjectUtils;
+import com.redxun.common.base.entity.JsonResult;
+import com.redxun.common.tool.StringUtils;
+import com.redxun.web.controller.BaseController;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Arrays;
+import java.util.List;
+
+@Slf4j
+@RestController
+@RequestMapping("/config/core/dictionary")
+@Api(tags = "通用数据字典表")
+@ClassDefine(title = "通用数据字典表", alias = "ConfigDictionaryController", path = "/config/core/dictionary", packages = "core", packageName = "子系统名称")
+public class ConfigDictionaryController extends BaseController<ConfigDictionary> {
+
+    @Autowired
+    ConfigDictionaryServiceImpl configDictionaryService;
+
+
+    @Override
+    public BaseService getBaseService() {
+        return configDictionaryService;
+    }
+
+    @Override
+    public String getComment() {
+        return "通用数据字典表";
+    }
+
+    /**
+     * @param jsonObject
+     * @return com.redxun.common.base.entity.JsonResult
+     * @Description: 根据字典类型查询数据字典
+     * @author cgd
+     * @date 2023/7/22 2:58 PM
+     */
+    @MethodDefine(title = "根据字典类型查询数据字典", path = "/queryByType", method = HttpMethodConstants.POST,
+            params = {@ParamDefine(title = "查询条件", varName = "jsonObject")})
+    @ApiOperation(value = "根据字典类型查询数据字典", notes = "根据字典类型查询数据字典")
+    @PostMapping(value = "/queryByType")
+    public JsonResult queryByType(@RequestBody JSONObject jsonObject) {
+        JsonResult jsonResult = JsonResult.getSuccessResult("返回数据成功!");
+        try {
+            QueryWrapper wrapper = new QueryWrapper();
+            wrapper.in("DICT_TYPE_", jsonObject.getString("dictType"));
+            wrapper.in("PROJECT_ID_", jsonObject.getString("projectId"));
+            wrapper.in("GROUP_CODE_", jsonObject.getString("groupCode"));
+            wrapper.orderByAsc("SORT_NUM_");
+
+            List<ConfigDictionary> list = configDictionaryService.queryByType(wrapper);
+            jsonResult.setData(list);
+        } catch (Exception ex) {
+            jsonResult.setSuccess(false);
+            logger.error(ExceptionUtil.getExceptionMessage(ex));
+            jsonResult.setMessage(ExceptionUtil.getExceptionMessage(ex));
+        }
+        return jsonResult;
+    }
+
+
+}
+
+
+
