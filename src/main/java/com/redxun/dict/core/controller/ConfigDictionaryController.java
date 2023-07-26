@@ -7,22 +7,21 @@ import com.redxun.common.annotation.ClassDefine;
 import com.redxun.common.annotation.MethodDefine;
 import com.redxun.common.annotation.ParamDefine;
 import com.redxun.common.base.db.BaseService;
+import com.redxun.common.base.entity.JsonResult;
 import com.redxun.common.constant.HttpMethodConstants;
 import com.redxun.common.utils.ExceptionUtil;
 import com.redxun.dict.core.entity.ConfigDictionary;
-import com.redxun.dict.core.entity.DictData;
 import com.redxun.dict.core.service.ConfigDictionaryServiceImpl;
-import com.baomidou.mybatisplus.core.toolkit.ObjectUtils;
-import com.redxun.common.base.entity.JsonResult;
-import com.redxun.common.tool.StringUtils;
 import com.redxun.web.controller.BaseController;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Arrays;
 import java.util.List;
 
 @Slf4j
