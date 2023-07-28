@@ -190,7 +190,7 @@
               <useUniqueVersions>false</useUniqueVersions>
               <addClasspath>true</addClasspath>
               <classpathPrefix>../lib</classpathPrefix>
-              <mainClass>com.redxun.DictDataApplication</mainClass>
+              <mainClass>com.redxun.IbmsConfigApplication</mainClass>
             </manifest>
             <manifestEntries>
               <Class-Path>../conf/jpaas</Class-Path>

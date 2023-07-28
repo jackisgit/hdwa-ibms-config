@@ -14,7 +14,6 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.cloud.stream.annotation.EnableBinding;
 import org.springframework.context.annotation.Bean;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
-import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
 /**
  * @Description:数据字典服务
@@ -27,10 +26,10 @@ import springfox.documentation.swagger2.annotations.EnableSwagger2;
 @EnableFeignClients
 @SpringBootApplication
 @EnableBinding({LogOutput.class, ErrLogOutput.class, MsgOutput.class})
-public class DictDataApplication {
+public class IbmsConfigApplication {
     public static void main(String[] args) {
         System.setProperty("nacos.logging.default.config.enabled","false");
-        SpringApplication springApplication = new SpringApplication(DictDataApplication.class);
+        SpringApplication springApplication = new SpringApplication(IbmsConfigApplication.class);
         //启动完成后执行授权接口监听器。
         springApplication.run(args);
     }
