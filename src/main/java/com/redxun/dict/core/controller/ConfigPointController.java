@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @Slf4j
@@ -47,7 +48,7 @@ public class ConfigPointController extends BaseController<ConfigPoint> {
     /**
      * @param configPointQueryDto
      * @return com.redxun.common.base.entity.JsonResult
-     * @Description: 根据字典类型查询数据字典
+     * @Description: 查询信息点配置
      * @author cgd
      * @date 2023/7/22 2:58 PM
      */
@@ -55,17 +56,9 @@ public class ConfigPointController extends BaseController<ConfigPoint> {
             params = {@ParamDefine(title = "查询条件", varName = "configPointQueryDto")})
     @ApiOperation(value = "查询信息点配置", notes = "查询信息点配置")
     @PostMapping(value = "/list")
-    public JsonResult findConfigPointList(@RequestBody ConfigPointQueryDto configPointQueryDto) {
+    public JsonResult findConfigPointList(@Valid @RequestBody ConfigPointQueryDto configPointQueryDto) {
         JsonResult jsonResult = JsonResult.getSuccessResult("返回数据成功!");
         try {
-//            QueryWrapper wrapper = new QueryWrapper();
-//            wrapper.in("CLASS_CODE_", jsonObject.getString("classCode"));
-//            wrapper.in("SCENE_CODE_", jsonObject.getString("sceneCode"));
-//            wrapper.in("PROJECT_ID_", jsonObject.getString("projectId"));
-//            wrapper.in("POINT_TYPE_", jsonObject.getString("pointType"));
-//            wrapper.in("GROUP_CODE_", jsonObject.getString("groupCode"));
-//            wrapper.orderByAsc("SORT_NUM_");
-
             List<ConfigPoint> list = configPointService.findConfigPointList(configPointQueryDto);
             jsonResult.setData(list);
         } catch (Exception ex) {

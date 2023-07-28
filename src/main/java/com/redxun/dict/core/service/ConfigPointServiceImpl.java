@@ -37,7 +37,7 @@ public class ConfigPointServiceImpl extends SuperServiceImpl<ConfigPointMapper, 
 
     public List<ConfigPoint> findConfigPointList(ConfigPointQueryDto configPointQueryDto) {
         List<ConfigPoint> list = configPointMapper.findConfigPointList(configPointQueryDto);
-
+        //TODO 调用dmp接口对比过滤数据
         return list;
     }
 }

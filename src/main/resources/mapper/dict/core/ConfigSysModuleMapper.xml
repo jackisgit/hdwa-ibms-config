@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.redxun.dict.core.mapper.ConfigSysModuleMapper">
+
+    <resultMap id="ConfigSysModule" type="com.redxun.dict.core.entity.ConfigSysModule">
+                <id property="id" column="ID_" jdbcType="VARCHAR"/>
+                <result property="sceneName" column="SCENE_NAME_" jdbcType="VARCHAR"/>
+                <result property="sceneCode" column="SCENE_CODE_" jdbcType="VARCHAR"/>
+                <result property="className" column="CLASS_NAME_" jdbcType="VARCHAR"/>
+                <result property="classCode" column="CLASS_CODE_" jdbcType="VARCHAR"/>
+                <result property="classAbbrCode" column="CLASS_ABBR_CODE_" jdbcType="VARCHAR"/>
+                <result property="objType" column="OBJ_TYPE_" jdbcType="VARCHAR"/>
+                <result property="sysName" column="SYS_NAME_" jdbcType="VARCHAR"/>
+                <result property="sysCode" column="SYS_CODE_" jdbcType="VARCHAR"/>
+                <result property="sysId" column="SYS_ID_" jdbcType="VARCHAR"/>
+                <result property="sysgraphNum" column="SYSGRAPH_NUM_" jdbcType="NUMERIC"/>
+                <result property="objNum" column="OBJ_NUM_" jdbcType="NUMERIC"/>
+                <result property="deleted" column="DELETED_" jdbcType="NUMERIC"/>
+                <result property="versionId" column="VERSION_ID_" jdbcType="VARCHAR"/>
+                <result property="sortNum" column="SORT_NUM_" jdbcType="NUMERIC"/>
+                <result property="tenantId" column="TENANT_ID_" jdbcType="VARCHAR"/>
+                <result property="companyId" column="COMPANY_ID_" jdbcType="VARCHAR"/>
+                <result property="createBy" column="CREATE_BY_" jdbcType="VARCHAR"/>
+                <result property="createDepId" column="CREATE_DEP_ID_" jdbcType="VARCHAR"/>
+                <result property="updateBy" column="UPDATE_BY_" jdbcType="VARCHAR"/>
+    </resultMap>
+
+
+    <select id="query" resultType="com.redxun.dict.core.entity.ConfigSysModule" parameterType="java.util.Map">
+        select ID_,SCENE_NAME_,SCENE_CODE_,CLASS_NAME_,CLASS_CODE_,CLASS_ABBR_CODE_,OBJ_TYPE_,SYS_NAME_,SYS_CODE_,SYS_ID_,SYSGRAPH_NUM_,OBJ_NUM_,DELETED_,VERSION_ID_,SORT_NUM_,TENANT_ID_,COMPANY_ID_,CREATE_BY_,CREATE_DEP_ID_,UPDATE_BY_ from w_config_sys_module
+        <where>
+            <if test="@rx.Ognl@isNotEmpty(w.whereSql)">
+                ${w.whereSql}
+            </if>
+        </where>
+        <if test="@rx.Ognl@isNotEmpty(w.orderBySql)">
+            ORDER BY ${w.orderBySql}
+        </if>
+        <if test="@rx.Ognl@isEmpty(w.orderBySql)">
+            ORDER BY  ID_ DESC
+        </if>
+    </select>
+
+    <select id="listProjectModule" resultType="com.redxun.dict.core.entity.ConfigSysModule">
+        SELECT SCENE_NAME_,SCENE_CODE_,min(SORT_NUM_) sortNum
+        FROM `w_config_sys_module`
+        WHERE VERSION_ID_ =  (<include refid="getLatestVersionId"></include>)
+        GROUP BY
+        SCENE_NAME_,
+        SCENE_CODE_
+        ORDER BY
+        sortNum
+    </select>
+
+    <select id="listProjectModuleBySceneCode" resultType="com.redxun.dict.core.entity.ConfigSysModule">
+        SELECT *
+        FROM `w_config_sys_module`
+        WHERE VERSION_ID_ = (<include refid="getLatestVersionId"></include>)
+        AND SCENE_CODE_ = #{sceneCode}
+        ORDER BY
+        SORT_NUM_
+    </select>
+
+    <sql id="getLatestVersionId">
+        SELECT ID_
+        FROM w_config_version
+        WHERE GROUP_CODE_ = #{groupCode}
+          AND PROJECT_ID_ = #{projectId}
+          AND TYPE_ = 'config_module_sys'
+        ORDER BY VERSION_ DESC LIMIT 1
+    </sql>
+
+
+</mapper>
+
+

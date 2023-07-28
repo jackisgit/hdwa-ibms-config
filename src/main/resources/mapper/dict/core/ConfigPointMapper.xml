@@ -61,7 +61,7 @@
                 AND VERSION_ID_ = #{versionId}
             </when>
             <otherwise>
-                AND VERSION_ID_ = (<include refid="getLatestInfoPointVersionId"></include>)
+                AND VERSION_ID_ = (<include refid="getLatestVersionId"></include>)
             </otherwise>
         </choose>
         <if test="pointType != null">
@@ -90,7 +90,7 @@
 
 
 
-    <sql id="getLatestInfoPointVersionId">
+    <sql id="getLatestVersionId">
         SELECT ID_
         FROM w_config_version
         WHERE GROUP_CODE_ = #{groupCode}

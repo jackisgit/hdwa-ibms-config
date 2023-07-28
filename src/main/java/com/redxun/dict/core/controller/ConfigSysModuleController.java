@@ -1,0 +1,88 @@
+
+package com.redxun.dict.core.controller;
+
+import com.redxun.common.annotation.ClassDefine;
+import com.redxun.common.annotation.MethodDefine;
+import com.redxun.common.annotation.ParamDefine;
+import com.redxun.common.base.db.BaseService;
+import com.redxun.common.constant.HttpMethodConstants;
+import com.redxun.common.utils.ExceptionUtil;
+import com.redxun.dict.core.dto.ConfigPointQueryDto;
+import com.redxun.dict.core.dto.GroupProjectDto;
+import com.redxun.dict.core.entity.ConfigPoint;
+import com.redxun.dict.core.entity.ConfigSysModule;
+import com.redxun.dict.core.service.ConfigSysModuleServiceImpl;
+import com.baomidou.mybatisplus.core.toolkit.ObjectUtils;
+import com.redxun.common.base.entity.JsonResult;
+import com.redxun.common.tool.StringUtils;
+import com.redxun.web.controller.BaseController;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
+import java.util.Arrays;
+import java.util.List;
+
+@Slf4j
+@RestController
+@RequestMapping("/config/core/configSysModule")
+@Api(tags = "模块与系统的项目配置表")
+@ClassDefine(title = "模块与系统的项目配置表", alias = "ConfigSysModuleController", path = "/config/core/configSysModule", packages = "core", packageName = "子系统名称")
+public class ConfigSysModuleController extends BaseController<ConfigSysModule> {
+
+    @Autowired
+    ConfigSysModuleServiceImpl configSysModuleService;
+
+
+    @Override
+    public BaseService getBaseService() {
+        return configSysModuleService;
+    }
+
+    @Override
+    public String getComment() {
+        return "模块与系统的项目配置表";
+    }
+
+
+    @MethodDefine(title = "查询项目最新版本已配置有效产品模块", path = "/list", method = HttpMethodConstants.POST,
+            params = {@ParamDefine(title = "查询条件", varName = "configPointQueryDto")})
+    @ApiOperation(value = "查询项目最新版本已配置有效产品模块", notes = "查询项目最新版本已配置有效产品模块")
+    @PostMapping(value = "/list")
+    public JsonResult findConfigPointList(@Valid @RequestBody GroupProjectDto groupProjectDto) {
+        JsonResult jsonResult = JsonResult.getSuccessResult("返回数据成功!");
+        try {
+            List<ConfigSysModule> list = configSysModuleService.listProjectModule(groupProjectDto);
+            jsonResult.setData(list);
+        } catch (Exception ex) {
+            jsonResult.setSuccess(false);
+            logger.error(ExceptionUtil.getExceptionMessage(ex));
+            jsonResult.setMessage(ExceptionUtil.getExceptionMessage(ex));
+        }
+        return jsonResult;
+    }
+
+
+
+    @MethodDefine(title = "根据产品模块编码查询指定项目已配置的最新版本有效设备类", path = "/listBySceneCode", method = HttpMethodConstants.GET,
+            params = {@ParamDefine(title = "查询条件", varName = "configPointQueryDto")})
+    @ApiOperation(value = "根据产品模块编码查询指定项目已配置的最新版本有效设备类", notes = "根据产品模块编码查询指定项目已配置的最新版本有效设备类")
+    @GetMapping(value = "/listBySceneCode/{groupCode}/{projectId}/{sceneCode}")
+    public JsonResult findConfigPointList(@PathVariable("groupCode") String groupCode, @PathVariable("projectId") String projectId, @PathVariable("sceneCode") String sceneCode) {
+        JsonResult jsonResult = JsonResult.getSuccessResult("返回数据成功!");
+        try {
+            List<ConfigSysModule> list = configSysModuleService.listProjectModuleBySceneCode(groupCode,projectId,sceneCode);
+            jsonResult.setData(list);
+        } catch (Exception ex) {
+            jsonResult.setSuccess(false);
+            logger.error(ExceptionUtil.getExceptionMessage(ex));
+            jsonResult.setMessage(ExceptionUtil.getExceptionMessage(ex));
+        }
+        return jsonResult;
+    }
+
+}
+

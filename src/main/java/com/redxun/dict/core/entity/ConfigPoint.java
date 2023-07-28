@@ -5,7 +5,7 @@
  * 描述：模块系统设备对象的信息点项目配置表实体类定义
  * 表:w_config_point
  * 作者：cgd
- * 邮箱: 
+ * 邮箱:
  * 日期:2023-07-28 07:59:27
  * 版权：万达
  * </pre>
@@ -22,6 +22,7 @@ import com.redxun.common.base.entity.BaseExtEntity;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,15 +32,15 @@ import java.util.List;
 @Accessors(chain = true)
 @TableName(value = "w_config_point")
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class ConfigPoint  extends BaseExtEntity<java.lang.String> {
+public class ConfigPoint extends BaseExtEntity<java.lang.String> {
 
     @JsonCreator
     public ConfigPoint() {
     }
 
     //主键
-    @TableId(value = "ID_",type = IdType.INPUT)
-	private String id;
+    @TableId(value = "ID_", type = IdType.INPUT)
+    private String id;
 
     //是否批量控制（1:是; 0:否）
     @TableField(value = "BATCH_CTRL_")
@@ -124,7 +125,6 @@ public class ConfigPoint  extends BaseExtEntity<java.lang.String> {
     private String versionId;
 
 
-
     @Override
     public String getPkId() {
         return id;
@@ -132,13 +132,13 @@ public class ConfigPoint  extends BaseExtEntity<java.lang.String> {
 
     @Override
     public void setPkId(String pkId) {
-        this.id=pkId;
+        this.id = pkId;
     }
 
 
     /**
-    生成子表属性的Array List
-    */
+     生成子表属性的Array List
+     */
 
 }
 

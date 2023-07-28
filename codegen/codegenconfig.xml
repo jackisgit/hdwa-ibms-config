@@ -42,8 +42,8 @@
               dir="{javaProject}/src/main/java/com/redxun/{system}/{package}/service" sub="false" override="true"/>
         <file refTemplate="controller" filename="{class}Controller.java"
               dir="{javaProject}/src/main/java/com/redxun/{system}/{package}/controller" sub="false" override="true"/>
-        <file refTemplate="serviceTest" filename="{class}ServiceTest.java"
-              dir="{javaProject}/src/test/java/com/redxun/{system}/{package}/" sub="false" override="true"/>
+        <!--        <file refTemplate="serviceTest" filename="{class}ServiceTest.java"-->
+        <!--              dir="{javaProject}/src/test/java/com/redxun/{system}/{package}/" sub="false" override="true"/>-->
         <!--        <file refTemplate="list" filename="{class}List.vue" dir="{frontProject}/src/views/modules/{system}/{package}"-->
         <!--              sub="false" override="true"/>-->
         <!--        <file refTemplate="edit" filename="{class}Edit.vue" dir="{frontProject}/src/views/modules/{system}/{package}"-->
@@ -56,15 +56,17 @@
         <!--              dir="{frontProject}/src/views/modules/{system}/{package}" sub="false" override="true"/>-->
     </files>
 
-
-
-
-    <table tableName="w_config_point">
-        <variable name="class" value="ConfigPoint"/>
+    <table tableName="w_config_sys_module">
+        <variable name="class" value="ConfigSysModule"/>
         <variable name="package" value="core"/>
-        <variable name="packageName" value="模块系统设备对象的信息点项目配置表"></variable>
+        <variable name="packageName" value="模块与系统项目配置表"></variable>
     </table>
 
+    <!--    <table tableName="w_config_point">-->
+    <!--        <variable name="class" value="ConfigPoint"/>-->
+    <!--        <variable name="package" value="core"/>-->
+    <!--        <variable name="packageName" value="模块系统设备对象的信息点项目配置表"></variable>-->
+    <!--    </table>-->
 
     <!--    <table tableName="w_config_dictionary">-->
     <!--        <variable name="class" value="ConfigDictionary"/>-->
@@ -72,14 +74,11 @@
     <!--        <variable name="packageName" value="通用数据字典"></variable>-->
     <!--    </table>-->
 
-
     <!--    <table tableName="w_dict_data">-->
     <!--        <variable name="class" value="DictData"/>-->
     <!--        <variable name="package" value="core"/>-->
     <!--        <variable name="packageName" value="数据字典"></variable>-->
     <!--    </table>-->
-
-
 
 
     <!--
