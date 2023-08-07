@@ -57,6 +57,7 @@
         FROM `w_config_sys_module`
         WHERE VERSION_ID_ = (<include refid="getLatestVersionId"></include>)
         AND SCENE_CODE_ = #{sceneCode}
+        GROUP BY CLASS_CODE_
         ORDER BY
         SORT_NUM_
     </select>

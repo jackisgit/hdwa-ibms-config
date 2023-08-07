@@ -5,7 +5,7 @@
  * 描述：模块与系统的项目配置表实体类定义
  * 表:w_config_sys_module
  * 作者：cgd
- * 邮箱: 
+ * 邮箱:
  * 日期:2023-07-28 14:50:27
  * 版权：万达
  * </pre>
@@ -23,21 +23,23 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
+import java.util.List;
+
 
 @Setter
 @Getter
 @Accessors(chain = true)
 @TableName(value = "w_config_sys_module")
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class ConfigSysModule  extends BaseExtEntity<java.lang.String> {
+public class ConfigSysModule extends BaseExtEntity<java.lang.String> {
 
     @JsonCreator
     public ConfigSysModule() {
     }
 
     //主键
-    @TableId(value = "ID_",type = IdType.INPUT)
-	private String id;
+    @TableId(value = "ID_", type = IdType.INPUT)
+    private String id;
 
     //产品模块名称
     @TableField(value = "SCENE_NAME_")
@@ -82,6 +84,8 @@ public class ConfigSysModule  extends BaseExtEntity<java.lang.String> {
     @TableField(value = "SORT_NUM_")
     private Integer sortNum;
 
+    @TableField(exist = false)
+    private List<ConfigSysModule> children;
 
 
     @Override
@@ -91,13 +95,13 @@ public class ConfigSysModule  extends BaseExtEntity<java.lang.String> {
 
     @Override
     public void setPkId(String pkId) {
-        this.id=pkId;
+        this.id = pkId;
     }
 
 
     /**
-    生成子表属性的Array List
-    */
+     生成子表属性的Array List
+     */
 
 }
 

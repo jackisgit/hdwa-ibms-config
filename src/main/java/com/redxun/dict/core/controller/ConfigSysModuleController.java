@@ -49,10 +49,10 @@ public class ConfigSysModuleController extends BaseController<ConfigSysModule> {
 
 
     @MethodDefine(title = "查询项目最新版本已配置有效产品模块", path = "/list", method = HttpMethodConstants.POST,
-            params = {@ParamDefine(title = "查询条件", varName = "configPointQueryDto")})
+            params = {@ParamDefine(title = "查询条件", varName = "groupProjectDto")})
     @ApiOperation(value = "查询项目最新版本已配置有效产品模块", notes = "查询项目最新版本已配置有效产品模块")
     @PostMapping(value = "/list")
-    public JsonResult findConfigPointList(@Valid @RequestBody GroupProjectDto groupProjectDto) {
+    public JsonResult findConfigSysModuleList(@Valid @RequestBody GroupProjectDto groupProjectDto) {
         JsonResult jsonResult = JsonResult.getSuccessResult("返回数据成功!");
         try {
             List<ConfigSysModule> list = configSysModuleService.listProjectModule(groupProjectDto);
@@ -66,12 +66,29 @@ public class ConfigSysModuleController extends BaseController<ConfigSysModule> {
     }
 
 
+    @MethodDefine(title = "查询项目最新版本已配置有效产品模块及子集", path = "/treeList", method = HttpMethodConstants.POST,
+            params = {@ParamDefine(title = "查询条件", varName = "groupProjectDto")})
+    @ApiOperation(value = "查询项目最新版本已配置有效产品模块", notes = "查询项目最新版本已配置有效产品模块")
+    @PostMapping(value = "/treeList")
+    public JsonResult findConfigSysModuleTreeList(@Valid @RequestBody GroupProjectDto groupProjectDto) {
+        JsonResult jsonResult = JsonResult.getSuccessResult("返回数据成功!");
+        try {
+            List<ConfigSysModule> list = configSysModuleService.listProjectModuleWithChild(groupProjectDto);
+            jsonResult.setData(list);
+        } catch (Exception ex) {
+            jsonResult.setSuccess(false);
+            logger.error(ExceptionUtil.getExceptionMessage(ex));
+            jsonResult.setMessage(ExceptionUtil.getExceptionMessage(ex));
+        }
+        return jsonResult;
+    }
 
-    @MethodDefine(title = "根据产品模块编码查询指定项目已配置的最新版本有效设备类", path = "/listBySceneCode", method = HttpMethodConstants.GET,
+
+    @MethodDefine(title = "根据产品模块编码查询指定项目已配置的最新版本有效设备类型", path = "/listBySceneCode", method = HttpMethodConstants.GET,
             params = {@ParamDefine(title = "查询条件", varName = "configPointQueryDto")})
-    @ApiOperation(value = "根据产品模块编码查询指定项目已配置的最新版本有效设备类", notes = "根据产品模块编码查询指定项目已配置的最新版本有效设备类")
+    @ApiOperation(value = "根据产品模块编码查询指定项目已配置的最新版本有效设备类型", notes = "根据产品模块编码查询指定项目已配置的最新版本有效设备类型")
     @GetMapping(value = "/listBySceneCode/{groupCode}/{projectId}/{sceneCode}")
-    public JsonResult findConfigPointList(@PathVariable("groupCode") String groupCode, @PathVariable("projectId") String projectId, @PathVariable("sceneCode") String sceneCode) {
+    public JsonResult findConfigSysModuleList(@PathVariable("groupCode") String groupCode, @PathVariable("projectId") String projectId, @PathVariable("sceneCode") String sceneCode) {
         JsonResult jsonResult = JsonResult.getSuccessResult("返回数据成功!");
         try {
             List<ConfigSysModule> list = configSysModuleService.listProjectModuleBySceneCode(groupCode,projectId,sceneCode);
