@@ -24,18 +24,18 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 @RestController
 @RequestMapping("/dictApi/data")
-@ClassDefine(title = "组织用户外部API", alias = "dictApiController",path = "/dictApi/data",packageName = "用户组织接口")
+@ClassDefine(title = "组织用户外部API", alias = "dictApiController", path = "/dictApi/data", packageName = "用户组织接口")
 public class DictApiController implements RestApiController {
 
 
-    @MethodDefine(title="根据租户id获取用户列表",path = "/getUsers",method = HttpMethodConstants.POST,
-            params = {@ParamDefine(title = "查询数据",varName = "queryData")})
+    @MethodDefine(title = "根据租户id获取用户列表", path = "/getUsers", method = HttpMethodConstants.POST,
+            params = {@ParamDefine(title = "查询数据", varName = "queryData")})
     @IdempotenceRequired
     @PostMapping("/getUsers")
-    public JsonResult getUsers(@RequestBody QueryData queryData){
+    public JsonResult getUsers(@RequestBody QueryData queryData) {
         try {
-            JsonResult jsonResult= JsonPageResult.getSuccess("返回数据成功!");
-            return  jsonResult;
+            JsonResult jsonResult = JsonPageResult.getSuccess("返回数据成功!");
+            return jsonResult;
         } catch (Exception e) {
             e.printStackTrace();
             return JsonResult.getFailResult("获取数据失败!");
@@ -43,16 +43,16 @@ public class DictApiController implements RestApiController {
     }
 
 
-    @MethodDefine(title="根据租户id获取用户组列表",path = "/getGroups",method = HttpMethodConstants.POST,
-            params = {@ParamDefine(title = "查询数据",varName = "queryData")})
+    @MethodDefine(title = "根据租户id获取用户组列表", path = "/getGroups", method = HttpMethodConstants.POST,
+            params = {@ParamDefine(title = "查询数据", varName = "queryData")})
     @IdempotenceRequired
     @PostMapping("/list")
-    public JsonPageResult getGroups(@RequestBody QueryData queryData){
+    public JsonPageResult getGroups(@RequestBody QueryData queryData) {
         try {
             JsonPageResult jsonResult = JsonPageResult.getSuccess("返回数据成功!");
-            QueryFilter filter= QueryFilterBuilder.createQueryFilter(queryData);
-            filter.addSortParam(new SortParam("create_time_","desc"));
-            return  jsonResult;
+            QueryFilter filter = QueryFilterBuilder.createQueryFilter(queryData);
+            filter.addSortParam(new SortParam("create_time_", "desc"));
+            return jsonResult;
         } catch (Exception e) {
             e.printStackTrace();
             return JsonPageResult.getFail("获取数据失败!");

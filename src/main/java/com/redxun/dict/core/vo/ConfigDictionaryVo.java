@@ -15,8 +15,6 @@ package com.redxun.dict.core.vo;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
-import java.util.List;
-
 
 @Data
 public class ConfigDictionaryVo {

@@ -5,16 +5,12 @@ import com.redxun.common.annotation.ClassDefine;
 import com.redxun.common.annotation.MethodDefine;
 import com.redxun.common.annotation.ParamDefine;
 import com.redxun.common.base.db.BaseService;
+import com.redxun.common.base.entity.JsonResult;
 import com.redxun.common.constant.HttpMethodConstants;
 import com.redxun.common.utils.ExceptionUtil;
-import com.redxun.dict.core.dto.ConfigPointQueryDto;
 import com.redxun.dict.core.dto.GroupProjectDto;
-import com.redxun.dict.core.entity.ConfigPoint;
 import com.redxun.dict.core.entity.ConfigSysModule;
 import com.redxun.dict.core.service.ConfigSysModuleServiceImpl;
-import com.baomidou.mybatisplus.core.toolkit.ObjectUtils;
-import com.redxun.common.base.entity.JsonResult;
-import com.redxun.common.tool.StringUtils;
 import com.redxun.web.controller.BaseController;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -23,7 +19,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
-import java.util.Arrays;
 import java.util.List;
 
 @Slf4j
