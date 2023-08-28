@@ -14,7 +14,7 @@ import javax.validation.constraints.NotBlank;
 @Data
 public class GroupProjectDto {
 
-    @NotBlank(message = "集团编码不可为空")
+    //@NotBlank(message = "集团编码不可为空")
     @ApiModelProperty(value = "集团编码", required = true)
     private String groupCode;
 

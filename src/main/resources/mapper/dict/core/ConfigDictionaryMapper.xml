@@ -34,6 +34,25 @@
         </if>
     </select>
 
+
+    <select id="selectList" resultType="com.redxun.dict.core.entity.ConfigDictionary" >
+        select CODE_,CREATE_TIME_,DELETED_,DICT_TYPE_,GROUP_CODE_,ID_,NAME_,OBJECT_DATA_,PARENT_CODE_,PROJECT_ID_,REMARK_,SORT_NUM_,UPDATE_TIME_
+        FROM `w_config_dictionary`
+        <where>
+            <if test="projectId != null and projectId != ''">
+                AND (PROJECT_ID_ = #{projectId} or PROJECT_ID_ = '0')
+            </if>
+            <if test="dictType != null and dictType != ''">
+                AND DICT_TYPE_ = #{dictType}
+            </if>
+            <if test="parentCode != null and parentCode != ''">
+                AND PARENT_CODE_ = #{parentCode}
+            </if>
+            AND DELETED_ = 0
+        </where>
+        ORDER BY SORT_NUM_
+    </select>
+
 </mapper>
 
 

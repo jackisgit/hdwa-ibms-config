@@ -1,8 +1,6 @@
 
 package com.redxun.dict.core.controller;
 
-import com.alibaba.fastjson.JSONObject;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.redxun.common.annotation.ClassDefine;
 import com.redxun.common.annotation.MethodDefine;
 import com.redxun.common.annotation.ParamDefine;
@@ -10,6 +8,7 @@ import com.redxun.common.base.db.BaseService;
 import com.redxun.common.base.entity.JsonResult;
 import com.redxun.common.constant.HttpMethodConstants;
 import com.redxun.common.utils.ExceptionUtil;
+import com.redxun.dict.core.dto.ConfigDictionaryQueryDto;
 import com.redxun.dict.core.entity.ConfigDictionary;
 import com.redxun.dict.core.service.ConfigDictionaryServiceImpl;
 import com.redxun.web.controller.BaseController;
@@ -46,7 +45,7 @@ public class ConfigDictionaryController extends BaseController<ConfigDictionary>
     }
 
     /**
-     * @param jsonObject
+     * @param queryDto
      * @return com.redxun.common.base.entity.JsonResult
      * @Description: 根据字典类型查询数据字典
      * @author cgd
@@ -56,16 +55,10 @@ public class ConfigDictionaryController extends BaseController<ConfigDictionary>
             params = {@ParamDefine(title = "查询条件", varName = "jsonObject")})
     @ApiOperation(value = "根据字典类型查询数据字典", notes = "根据字典类型查询数据字典")
     @PostMapping(value = "/queryByType")
-    public JsonResult queryByType(@RequestBody JSONObject jsonObject) {
+    public JsonResult queryByType(@RequestBody ConfigDictionaryQueryDto queryDto) {
         JsonResult jsonResult = JsonResult.getSuccessResult("返回数据成功!");
         try {
-            QueryWrapper wrapper = new QueryWrapper();
-            wrapper.in("DICT_TYPE_", jsonObject.getString("dictType"));
-            wrapper.in("PROJECT_ID_", jsonObject.getString("projectId"));
-            wrapper.in("GROUP_CODE_", jsonObject.getString("groupCode"));
-            wrapper.orderByAsc("SORT_NUM_");
-
-            List<ConfigDictionary> list = configDictionaryService.queryByType(wrapper);
+            List<ConfigDictionary> list = configDictionaryService.queryByType(queryDto);
             jsonResult.setData(list);
         } catch (Exception ex) {
             jsonResult.setSuccess(false);

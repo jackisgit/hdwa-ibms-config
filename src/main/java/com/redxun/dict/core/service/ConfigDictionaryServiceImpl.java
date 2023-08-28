@@ -3,12 +3,12 @@ package com.redxun.dict.core.service;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.hdwa.core.util.beanUtil.BeanUtils;
 import com.redxun.common.base.db.BaseDao;
 import com.redxun.common.base.db.BaseService;
 import com.redxun.common.service.impl.SuperServiceImpl;
 import com.redxun.common.tool.StringUtils;
+import com.redxun.dict.core.dto.ConfigDictionaryQueryDto;
 import com.redxun.dict.core.entity.ConfigDictionary;
 import com.redxun.dict.core.mapper.ConfigDictionaryMapper;
 import com.redxun.dict.core.vo.ConfigDictionaryVo;
@@ -32,14 +32,11 @@ public class ConfigDictionaryServiceImpl extends SuperServiceImpl<ConfigDictiona
         return configDictionaryMapper;
     }
 
-    public List<ConfigDictionary> queryByType(QueryWrapper wrapper) {
-        QueryWrapper childWrapper = (QueryWrapper) wrapper.clone();
-        wrapper.in("PARENT_CODE_", "/");
-        List<ConfigDictionary> list = configDictionaryMapper.selectList(wrapper);
+    public List<ConfigDictionary> queryByType(ConfigDictionaryQueryDto queryDto) {
+        List<ConfigDictionary> list = configDictionaryMapper.selectList(queryDto);
         for (ConfigDictionary configDictionary : list) {
-            childWrapper.in("PARENT_CODE_", configDictionary.getCode());
-            List<ConfigDictionary> childList = configDictionaryMapper.selectList(childWrapper);
-
+            queryDto.setParentCode(configDictionary.getCode());
+            List<ConfigDictionary> childList = configDictionaryMapper.selectList(queryDto);
             if (childList.size() > 0) {
                 List<ConfigDictionaryVo> newChildList = new ArrayList<>();
                 for (ConfigDictionary child : childList) {
