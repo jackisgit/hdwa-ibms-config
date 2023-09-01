@@ -1,6 +1,6 @@
 package com.redxun.dict.core.mapper;
 
-import com.redxun.dict.core.dto.ConfigDictionaryQueryDto;
+import com.hdwa.core.entity.ConfigDictionaryDto;
 import com.redxun.dict.core.entity.ConfigDictionary;
 import org.apache.ibatis.annotations.Mapper;
 import com.redxun.common.base.db.BaseDao;
@@ -12,5 +12,5 @@ import java.util.List;
 */
 @Mapper
 public interface ConfigDictionaryMapper extends BaseDao<ConfigDictionary> {
-    List<ConfigDictionary> selectList(ConfigDictionaryQueryDto queryDto);
+    List<ConfigDictionary> selectList(ConfigDictionaryDto queryDto);
 }

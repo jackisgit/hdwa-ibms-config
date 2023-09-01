@@ -11,7 +11,7 @@
     <artifactId>hdwa-ibms-config</artifactId>
     <version>6.7.0-SNAPSHOT</version>
     <description>demo项目</description>
-    <name>hdwa-ibms-config-6.7.0-SNAPSHOT</name>
+    <name>hdwa-ibms-config</name>
 
     <properties>
         <revision>6.7.0-SNAPSHOT</revision>
@@ -25,6 +25,11 @@
 
 
     <dependencies>
+        <dependency>
+            <groupId>com.hdwa</groupId>
+            <artifactId>hdwa-core-common</artifactId>
+            <version>1.0.0</version>
+        </dependency>
         <!-- 公共实体类模块 -->
         <dependency>
             <groupId>com.redxun</groupId>
@@ -35,11 +40,9 @@
             <groupId>com.redxun</groupId>
             <artifactId>jpaas-share</artifactId>
         </dependency>
-
         <dependency>
             <groupId>com.redxun</groupId>
             <artifactId>jpaas-common-core</artifactId>
-
         </dependency>
         <dependency>
             <groupId>com.redxun</groupId>

@@ -1,6 +1,7 @@
 
 package com.redxun.dict.core.controller;
 
+import com.hdwa.core.entity.ConfigDictionaryDto;
 import com.redxun.common.annotation.ClassDefine;
 import com.redxun.common.annotation.MethodDefine;
 import com.redxun.common.annotation.ParamDefine;
@@ -8,7 +9,6 @@ import com.redxun.common.base.db.BaseService;
 import com.redxun.common.base.entity.JsonResult;
 import com.redxun.common.constant.HttpMethodConstants;
 import com.redxun.common.utils.ExceptionUtil;
-import com.redxun.dict.core.dto.ConfigDictionaryQueryDto;
 import com.redxun.dict.core.entity.ConfigDictionary;
 import com.redxun.dict.core.service.ConfigDictionaryServiceImpl;
 import com.redxun.web.controller.BaseController;
@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.HashMap;
 import java.util.List;
 
 @Slf4j
@@ -55,7 +56,7 @@ public class ConfigDictionaryController extends BaseController<ConfigDictionary>
             params = {@ParamDefine(title = "查询条件", varName = "jsonObject")})
     @ApiOperation(value = "根据字典类型查询数据字典", notes = "根据字典类型查询数据字典")
     @PostMapping(value = "/queryByType")
-    public JsonResult queryByType(@RequestBody ConfigDictionaryQueryDto queryDto) {
+    public JsonResult queryByType(@RequestBody ConfigDictionaryDto queryDto) {
         JsonResult jsonResult = JsonResult.getSuccessResult("返回数据成功!");
         try {
             List<ConfigDictionary> list = configDictionaryService.queryByType(queryDto);
@@ -68,7 +69,11 @@ public class ConfigDictionaryController extends BaseController<ConfigDictionary>
         return jsonResult;
     }
 
-
+    @ApiOperation(value = "根据字典类型查询数据字典code、name", notes = "根据字典类型查询数据字典")
+    @PostMapping(value = "/queryConfigMapByType")
+    public HashMap<String, String> queryConfigMapByType(@RequestBody ConfigDictionaryDto queryDto) {
+        return configDictionaryService.queryConfigMapByType(queryDto);
+    }
 }
 
 

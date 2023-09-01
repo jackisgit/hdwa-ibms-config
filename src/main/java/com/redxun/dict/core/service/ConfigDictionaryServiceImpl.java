@@ -3,12 +3,12 @@ package com.redxun.dict.core.service;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.hdwa.core.entity.ConfigDictionaryDto;
 import com.hdwa.core.util.beanUtil.BeanUtils;
 import com.redxun.common.base.db.BaseDao;
 import com.redxun.common.base.db.BaseService;
 import com.redxun.common.service.impl.SuperServiceImpl;
 import com.redxun.common.tool.StringUtils;
-import com.redxun.dict.core.dto.ConfigDictionaryQueryDto;
 import com.redxun.dict.core.entity.ConfigDictionary;
 import com.redxun.dict.core.mapper.ConfigDictionaryMapper;
 import com.redxun.dict.core.vo.ConfigDictionaryVo;
@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -32,7 +33,7 @@ public class ConfigDictionaryServiceImpl extends SuperServiceImpl<ConfigDictiona
         return configDictionaryMapper;
     }
 
-    public List<ConfigDictionary> queryByType(ConfigDictionaryQueryDto queryDto) {
+    public List<ConfigDictionary> queryByType(ConfigDictionaryDto queryDto) {
         List<ConfigDictionary> list = configDictionaryMapper.selectList(queryDto);
         for (ConfigDictionary configDictionary : list) {
             queryDto.setParentCode(configDictionary.getCode());
@@ -54,5 +55,17 @@ public class ConfigDictionaryServiceImpl extends SuperServiceImpl<ConfigDictiona
             }
         }
         return list;
+    }
+
+    public HashMap<String, String> queryConfigMapByType(ConfigDictionaryDto queryDto) {
+        List<ConfigDictionary> list = configDictionaryMapper.selectList(queryDto);
+        if (list.size() > 0) {
+            HashMap<String, String> map = new HashMap<>(list.size());
+            for (ConfigDictionary configDictionary : list) {
+                map.put(configDictionary.getCode(), configDictionary.getName());
+            }
+            return map;
+        }
+        return null;
     }
 }
