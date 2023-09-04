@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.redxun.dict.core.mapper.ProjectRelationMapper">
+
+    <resultMap id="ProjectRelation" type="com.redxun.dict.core.entity.ProjectRelation">
+                <id property="projectId" column="project_id" jdbcType="VARCHAR"/>
+                <result property="wdProjectid" column="wd_projectid" jdbcType="VARCHAR"/>
+                <result property="wdPlazaid" column="wd_plazaid" jdbcType="VARCHAR"/>
+                <result property="isPush" column="is_push" jdbcType="NUMERIC"/>
+                <result property="squareName" column="square_name" jdbcType="VARCHAR"/>
+    </resultMap>
+
+
+    <select id="query" resultType="com.redxun.dict.core.entity.ProjectRelation" parameterType="java.util.Map">
+        select project_id,wd_projectid,wd_plazaid,is_push,square_name from w_project_relation
+        <where>
+            <if test="@rx.Ognl@isNotEmpty(w.whereSql)">
+                ${w.whereSql}
+            </if>
+        </where>
+        <if test="@rx.Ognl@isNotEmpty(w.orderBySql)">
+            ORDER BY ${w.orderBySql}
+        </if>
+        <if test="@rx.Ognl@isEmpty(w.orderBySql)">
+            ORDER BY  project_id DESC
+        </if>
+    </select>
+
+</mapper>
+
+
