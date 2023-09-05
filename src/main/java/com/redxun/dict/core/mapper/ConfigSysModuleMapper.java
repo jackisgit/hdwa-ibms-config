@@ -1,6 +1,6 @@
 package com.redxun.dict.core.mapper;
 
-import com.hdwa.core.entity.GroupProjectParam;
+import com.redxun.core.entity.GroupProjectParam;
 import com.redxun.dict.core.entity.ConfigSysModule;
 import org.apache.ibatis.annotations.Mapper;
 import com.redxun.common.base.db.BaseDao;

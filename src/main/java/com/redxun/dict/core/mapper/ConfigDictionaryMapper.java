@@ -1,6 +1,6 @@
 package com.redxun.dict.core.mapper;
 
-import com.hdwa.core.entity.ConfigDictionaryDto;
+import com.redxun.core.entity.ConfigDictionaryDto;
 import com.redxun.dict.core.entity.ConfigDictionary;
 import org.apache.ibatis.annotations.Mapper;
 import com.redxun.common.base.db.BaseDao;

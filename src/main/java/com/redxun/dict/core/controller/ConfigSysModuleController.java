@@ -1,9 +1,9 @@
 
 package com.redxun.dict.core.controller;
 
-import com.hdwa.core.entity.ConfigSysModuleDto;
-import com.hdwa.core.entity.GroupProjectParam;
-import com.hdwa.core.util.beanUtil.ListConverterUtils;
+import com.redxun.core.entity.ConfigSysModuleDto;
+import com.redxun.core.entity.GroupProjectParam;
+import com.redxun.core.util.beanUtil.ListConverterUtils;
 import com.redxun.common.annotation.ClassDefine;
 import com.redxun.common.annotation.MethodDefine;
 import com.redxun.common.annotation.ParamDefine;
@@ -97,7 +97,7 @@ public class ConfigSysModuleController extends BaseController<ConfigSysModule> {
 
     /*****************************feign接口 start***************************/
 
-    @MethodDefine(title = "根据产品模块编码查询指定项目已配置的最新版本有效设备类型", path = "/listBySceneCode", method = HttpMethodConstants.GET,
+    @MethodDefine(title = "根据产品模块编码查询指定项目已配置的最新版本有效设备类型", path = "/listByParams", method = HttpMethodConstants.GET,
             params = {@ParamDefine(title = "查询条件", varName = "configPointQueryDto")})
     @ApiOperation(value = "根据产品模块编码查询指定项目已配置的最新版本有效设备类型", notes = "根据产品模块编码查询指定项目已配置的最新版本有效设备类型")
     @GetMapping(value = "/listByParams")

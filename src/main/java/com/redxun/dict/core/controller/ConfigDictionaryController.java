@@ -1,7 +1,7 @@
 
 package com.redxun.dict.core.controller;
 
-import com.hdwa.core.entity.ConfigDictionaryDto;
+import com.redxun.core.entity.ConfigDictionaryDto;
 import com.redxun.common.annotation.ClassDefine;
 import com.redxun.common.annotation.MethodDefine;
 import com.redxun.common.annotation.ParamDefine;

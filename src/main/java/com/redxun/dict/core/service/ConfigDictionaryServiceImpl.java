@@ -3,8 +3,8 @@ package com.redxun.dict.core.service;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
-import com.hdwa.core.entity.ConfigDictionaryDto;
-import com.hdwa.core.util.beanUtil.BeanUtils;
+import com.redxun.core.entity.ConfigDictionaryDto;
+import com.redxun.core.util.beanUtil.BeanUtils;
 import com.redxun.common.base.db.BaseDao;
 import com.redxun.common.base.db.BaseService;
 import com.redxun.common.service.impl.SuperServiceImpl;

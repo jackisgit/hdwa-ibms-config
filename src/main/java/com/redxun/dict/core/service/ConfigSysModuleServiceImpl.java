@@ -1,7 +1,7 @@
 
 package com.redxun.dict.core.service;
 
-import com.hdwa.core.entity.GroupProjectParam;
+import com.redxun.core.entity.GroupProjectParam;
 import com.redxun.common.base.db.BaseDao;
 import com.redxun.common.base.db.BaseService;
 import com.redxun.common.service.impl.SuperServiceImpl;
