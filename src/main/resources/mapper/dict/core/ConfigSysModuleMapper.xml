@@ -62,6 +62,21 @@
         SORT_NUM_
     </select>
 
+    <select id="listProjectModuleByParams" resultType="com.redxun.dict.core.entity.ConfigSysModule">
+        SELECT *
+        FROM `w_config_sys_module`
+        WHERE VERSION_ID_ = (<include refid="getLatestVersionId"></include>)
+        <if test="sceneCode != null and sceneCode != ''">
+            AND SCENE_CODE_ = #{sceneCode}
+        </if>
+        <if test="classCode != null and classCode != ''">
+            AND CLASS_CODE_ = #{classCode}
+        </if>
+        GROUP BY CLASS_CODE_
+        ORDER BY
+        SORT_NUM_
+    </select>
+
     <sql id="getLatestVersionId">
         SELECT ID_
         FROM w_config_version

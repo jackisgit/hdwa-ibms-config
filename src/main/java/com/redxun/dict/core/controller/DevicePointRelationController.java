@@ -1,6 +1,7 @@
 
 package com.redxun.dict.core.controller;
 
+import com.hdwa.core.util.beanUtil.ListConverterUtils;
 import com.redxun.common.annotation.ClassDefine;
 import com.redxun.common.base.db.BaseService;
 import com.redxun.dict.core.entity.ConfigSysModule;
@@ -39,10 +40,11 @@ public class DevicePointRelationController extends BaseController<ConfigSysModul
     }
 
 
+    /*****************************feign接口 start***************************/
     @ApiOperation(value = "获取设备点位关系列表", notes = "获取设备点位关系列表")
     @GetMapping(value = "/list")
     public List<DevicePointRelation> getDevicePointRelationList() {
-        return devicePointRelationService.selectList();
+        return new ListConverterUtils(DevicePointRelation.class).converterList(devicePointRelationService.selectList());
     }
 
 }

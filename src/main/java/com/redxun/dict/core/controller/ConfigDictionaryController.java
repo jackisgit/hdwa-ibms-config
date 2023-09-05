@@ -69,6 +69,7 @@ public class ConfigDictionaryController extends BaseController<ConfigDictionary>
         return jsonResult;
     }
 
+    /*****************************feign接口 start***************************/
     @ApiOperation(value = "根据字典类型查询数据字典code、name", notes = "根据字典类型查询数据字典")
     @PostMapping(value = "/queryConfigMapByType")
     public HashMap<String, String> queryConfigMapByType(@RequestBody ConfigDictionaryDto queryDto) {

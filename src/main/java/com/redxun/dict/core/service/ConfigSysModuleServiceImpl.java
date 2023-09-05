@@ -1,10 +1,10 @@
 
 package com.redxun.dict.core.service;
 
+import com.hdwa.core.entity.GroupProjectParam;
 import com.redxun.common.base.db.BaseDao;
 import com.redxun.common.base.db.BaseService;
 import com.redxun.common.service.impl.SuperServiceImpl;
-import com.redxun.dict.core.dto.GroupProjectDto;
 import com.redxun.dict.core.entity.ConfigSysModule;
 import com.redxun.dict.core.mapper.ConfigSysModuleMapper;
 import org.springframework.cache.annotation.Cacheable;
@@ -27,7 +27,7 @@ public class ConfigSysModuleServiceImpl extends SuperServiceImpl<ConfigSysModule
         return configSysModuleMapper;
     }
 
-    public List<ConfigSysModule> listProjectModule(GroupProjectDto dto) {
+    public List<ConfigSysModule> listProjectModule(GroupProjectParam dto) {
         return configSysModuleMapper.listProjectModule(dto.getGroupCode(), dto.getProjectId());
     }
 
@@ -36,11 +36,15 @@ public class ConfigSysModuleServiceImpl extends SuperServiceImpl<ConfigSysModule
     }
 
     @Cacheable(value = "CONFIG_SYS_MODULE")
-    public List<ConfigSysModule> listProjectModuleWithChild(GroupProjectDto dto) {
+    public List<ConfigSysModule> listProjectModuleWithChild(GroupProjectParam dto) {
         List<ConfigSysModule> list = configSysModuleMapper.listProjectModule(dto.getGroupCode(), dto.getProjectId());
         for (ConfigSysModule configSysModule : list) {
             configSysModule.setChildren(configSysModuleMapper.listProjectModuleBySceneCode(dto.getGroupCode(), dto.getProjectId(), configSysModule.getSceneCode()));
         }
         return list;
+    }
+
+    public List<ConfigSysModule> listProjectModuleByParams(GroupProjectParam groupProjectParam) {
+        return configSysModuleMapper.listProjectModuleByParams(groupProjectParam);
     }
 }

@@ -38,6 +38,8 @@ public class ProjectRelationController extends BaseController<ProjectRelation> {
         return "万达项目ID机电项目ID映射表";
     }
 
+
+    /*****************************feign接口 start***************************/
     @ApiOperation(value = "返回projectId 与 万达ID对应关系", notes = "Map<projectId,wdId>")
     @GetMapping(value = "/getProjectMap")
     public Map<String, String> getProjectRelationMap() {

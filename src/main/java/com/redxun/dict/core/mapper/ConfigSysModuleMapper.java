@@ -1,5 +1,6 @@
 package com.redxun.dict.core.mapper;
 
+import com.hdwa.core.entity.GroupProjectParam;
 import com.redxun.dict.core.entity.ConfigSysModule;
 import org.apache.ibatis.annotations.Mapper;
 import com.redxun.common.base.db.BaseDao;
@@ -16,4 +17,6 @@ public interface ConfigSysModuleMapper extends BaseDao<ConfigSysModule> {
     List<ConfigSysModule> listProjectModule(@Param("groupCode") String groupCode, @Param("projectId") String projectId);
 
     List<ConfigSysModule> listProjectModuleBySceneCode(@Param("groupCode") String groupCode, @Param("projectId") String projectId, @Param("sceneCode") String sceneCode);
+
+    List<ConfigSysModule> listProjectModuleByParams(GroupProjectParam groupProjectParam);
 }
