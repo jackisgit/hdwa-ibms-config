@@ -22,7 +22,6 @@ public class DictTypeController extends BaseController<DictType> {
 @Autowired
 DictTypeServiceImpl dictTypeService;
 
-
 @Override
 public BaseService getBaseService() {
 return dictTypeService;

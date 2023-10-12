@@ -33,7 +33,6 @@ public class DictDataController extends BaseController<DictData> {
     @Autowired
     DictDataServiceImpl dictDataService;
 
-
     @Override
     public BaseService getBaseService() {
         return dictDataService;

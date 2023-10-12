@@ -27,7 +27,6 @@ public class ProjectRelationController extends BaseController<ProjectRelation> {
     @Autowired
     ProjectRelationServiceImpl projectRelationService;
 
-
     @Override
     public BaseService getBaseService() {
         return projectRelationService;
