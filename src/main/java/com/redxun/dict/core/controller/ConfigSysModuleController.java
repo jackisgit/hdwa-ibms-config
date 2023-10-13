@@ -63,7 +63,7 @@ public class ConfigSysModuleController extends BaseController<ConfigSysModule> {
 
     @MethodDefine(title = "查询项目最新版本已配置有效产品模块及子集", path = "/treeList", method = HttpMethodConstants.POST,
             params = {@ParamDefine(title = "查询条件", varName = "groupProjectDto")})
-    @ApiOperation(value = "查询项目最新版本已配置有效产品模块", notes = "查询项目最新版本已配置有效产品模块")
+    @ApiOperation(value = "查询项目最新版本已配置有效产品模块及子集", notes = "查询项目最新版本已配置有效产品模块及子集")
     @PostMapping(value = "/treeList")
     public JsonResult findConfigSysModuleTreeList(@Valid @RequestBody GroupProjectParam groupProjectDto) {
         JsonResult jsonResult = JsonResult.getSuccessResult("返回数据成功!");
@@ -103,6 +103,13 @@ public class ConfigSysModuleController extends BaseController<ConfigSysModule> {
     @GetMapping(value = "/listByParams")
     public List<ConfigSysModuleDto> listProjectModuleByParams(@RequestBody GroupProjectParam groupProjectParam) {
         List<ConfigSysModule> list = configSysModuleService.listProjectModuleByParams(groupProjectParam);
+        return new ListConverterUtils(ConfigSysModuleDto.class).converterList(list);
+    }
+
+    @ApiOperation(value = "查询项目最新版本已配置有效产品模块", notes = "查询项目最新版本已配置有效产品模块")
+    @PostMapping(value = "/treeList/feign")
+    public List<ConfigSysModuleDto> findConfigSysModuleTreeListFeign(@RequestBody GroupProjectParam groupProjectParam) {
+        List<ConfigSysModule> list = configSysModuleService.listProjectModuleWithChild(groupProjectParam);
         return new ListConverterUtils(ConfigSysModuleDto.class).converterList(list);
     }
 
