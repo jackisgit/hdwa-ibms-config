@@ -41,7 +41,9 @@ public class ConfigPoint extends BaseExtEntity<java.lang.String> {
     //主键
     @TableId(value = "ID_", type = IdType.INPUT)
     private String id;
-
+    //项目id
+    @TableField(value = "PROJECT_ID_")
+    private String projectId;
     //是否批量控制（1:是; 0:否）
     @TableField(value = "BATCH_CTRL_")
     private Integer batchCtrl;
@@ -120,10 +122,6 @@ public class ConfigPoint extends BaseExtEntity<java.lang.String> {
     //取值范围
     @TableField(value = "VALUE_RANGE_")
     private String valueRange;
-    //config_project_version表ID
-    @TableField(value = "VERSION_ID_")
-    private String versionId;
-
 
     @Override
     public String getPkId() {

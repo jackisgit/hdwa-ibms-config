@@ -3,44 +3,46 @@
 <mapper namespace="com.redxun.dict.core.mapper.ConfigPointMapper">
 
     <resultMap id="ConfigPoint" type="com.redxun.dict.core.entity.ConfigPoint">
-                <id property="id" column="ID_" jdbcType="VARCHAR"/>
-                <result property="batchCtrl" column="BATCH_CTRL_" jdbcType="NUMERIC"/>
-                <result property="classAbbrCode" column="CLASS_ABBR_CODE_" jdbcType="VARCHAR"/>
-                <result property="classCode" column="CLASS_CODE_" jdbcType="VARCHAR"/>
-                <result property="className" column="CLASS_NAME_" jdbcType="VARCHAR"/>
-                <result property="companyId" column="COMPANY_ID_" jdbcType="VARCHAR"/>
-                <result property="createBy" column="CREATE_BY_" jdbcType="VARCHAR"/>
-                <result property="createData" column="CREATE_DATA_" jdbcType="VARCHAR"/>
-                <result property="createDepId" column="CREATE_DEP_ID_" jdbcType="VARCHAR"/>
-                <result property="dataSource" column="DATA_SOURCE_" jdbcType="VARCHAR"/>
-                <result property="dataType" column="DATA_TYPE_" jdbcType="VARCHAR"/>
-                <result property="deleted" column="DELETED_" jdbcType="NUMERIC"/>
-                <result property="dictValue" column="DICT_VALUE_" jdbcType="CLOB"/>
-                <result property="infoStage" column="INFO_STAGE_" jdbcType="VARCHAR"/>
-                <result property="isShow" column="IS_SHOW_" jdbcType="NUMERIC"/>
-                <result property="keyPoint" column="KEY_POINT_" jdbcType="NUMERIC"/>
-                <result property="pointAlias" column="POINT_ALIAS_" jdbcType="VARCHAR"/>
-                <result property="pointCode" column="POINT_CODE_" jdbcType="VARCHAR"/>
-                <result property="pointName" column="POINT_NAME_" jdbcType="VARCHAR"/>
-                <result property="pointStatus" column="POINT_STATUS_" jdbcType="NUMERIC"/>
-                <result property="pointType" column="POINT_TYPE_" jdbcType="NUMERIC"/>
-                <result property="remark" column="REMARK_" jdbcType="VARCHAR"/>
-                <result property="sceneCode" column="SCENE_CODE_" jdbcType="VARCHAR"/>
-                <result property="sceneName" column="SCENE_NAME_" jdbcType="VARCHAR"/>
-                <result property="sortNum" column="SORT_NUM_" jdbcType="NUMERIC"/>
-                <result property="standardStatus" column="STANDARD_STATUS_" jdbcType="VARCHAR"/>
-                <result property="sysCode" column="SYS_CODE_" jdbcType="VARCHAR"/>
-                <result property="sysName" column="SYS_NAME_" jdbcType="VARCHAR"/>
-                <result property="tenantId" column="TENANT_ID_" jdbcType="VARCHAR"/>
-                <result property="unit" column="UNIT_" jdbcType="VARCHAR"/>
-                <result property="updateBy" column="UPDATE_BY_" jdbcType="VARCHAR"/>
-                <result property="valueRange" column="VALUE_RANGE_" jdbcType="VARCHAR"/>
-                <result property="versionId" column="VERSION_ID_" jdbcType="VARCHAR"/>
+        <id property="id" column="ID_" jdbcType="VARCHAR"/>
+        <result property="projectId" column="PROJECT_ID_" jdbcType="VARCHAR"/>
+        <result property="batchCtrl" column="BATCH_CTRL_" jdbcType="NUMERIC"/>
+        <result property="classAbbrCode" column="CLASS_ABBR_CODE_" jdbcType="VARCHAR"/>
+        <result property="classCode" column="CLASS_CODE_" jdbcType="VARCHAR"/>
+        <result property="className" column="CLASS_NAME_" jdbcType="VARCHAR"/>
+        <result property="companyId" column="COMPANY_ID_" jdbcType="VARCHAR"/>
+        <result property="createBy" column="CREATE_BY_" jdbcType="VARCHAR"/>
+        <result property="createData" column="CREATE_DATA_" jdbcType="VARCHAR"/>
+        <result property="createDepId" column="CREATE_DEP_ID_" jdbcType="VARCHAR"/>
+        <result property="dataSource" column="DATA_SOURCE_" jdbcType="VARCHAR"/>
+        <result property="dataType" column="DATA_TYPE_" jdbcType="VARCHAR"/>
+        <result property="deleted" column="DELETED_" jdbcType="NUMERIC"/>
+        <result property="dictValue" column="DICT_VALUE_" jdbcType="CLOB"/>
+        <result property="infoStage" column="INFO_STAGE_" jdbcType="VARCHAR"/>
+        <result property="isShow" column="IS_SHOW_" jdbcType="NUMERIC"/>
+        <result property="keyPoint" column="KEY_POINT_" jdbcType="NUMERIC"/>
+        <result property="pointAlias" column="POINT_ALIAS_" jdbcType="VARCHAR"/>
+        <result property="pointCode" column="POINT_CODE_" jdbcType="VARCHAR"/>
+        <result property="pointName" column="POINT_NAME_" jdbcType="VARCHAR"/>
+        <result property="pointStatus" column="POINT_STATUS_" jdbcType="NUMERIC"/>
+        <result property="pointType" column="POINT_TYPE_" jdbcType="NUMERIC"/>
+        <result property="remark" column="REMARK_" jdbcType="VARCHAR"/>
+        <result property="sceneCode" column="SCENE_CODE_" jdbcType="VARCHAR"/>
+        <result property="sceneName" column="SCENE_NAME_" jdbcType="VARCHAR"/>
+        <result property="sortNum" column="SORT_NUM_" jdbcType="NUMERIC"/>
+        <result property="standardStatus" column="STANDARD_STATUS_" jdbcType="VARCHAR"/>
+        <result property="sysCode" column="SYS_CODE_" jdbcType="VARCHAR"/>
+        <result property="sysName" column="SYS_NAME_" jdbcType="VARCHAR"/>
+        <result property="tenantId" column="TENANT_ID_" jdbcType="VARCHAR"/>
+        <result property="unit" column="UNIT_" jdbcType="VARCHAR"/>
+        <result property="updateBy" column="UPDATE_BY_" jdbcType="VARCHAR"/>
+        <result property="valueRange" column="VALUE_RANGE_" jdbcType="VARCHAR"/>
     </resultMap>
 
 
     <select id="query" resultType="com.redxun.dict.core.entity.ConfigPoint" parameterType="java.util.Map">
-        select BATCH_CTRL_,CLASS_ABBR_CODE_,CLASS_CODE_,CLASS_NAME_,COMPANY_ID_,CREATE_BY_,CREATE_DATA_,CREATE_DEP_ID_,DATA_SOURCE_,DATA_TYPE_,DELETED_,DICT_VALUE_,ID_,INFO_STAGE_,IS_SHOW_,KEY_POINT_,POINT_ALIAS_,POINT_CODE_,POINT_NAME_,POINT_STATUS_,POINT_TYPE_,REMARK_,SCENE_CODE_,SCENE_NAME_,SORT_NUM_,STANDARD_STATUS_,SYS_CODE_,SYS_NAME_,TENANT_ID_,UNIT_,UPDATE_BY_,VALUE_RANGE_,VERSION_ID_ from w_config_point
+        select
+        BATCH_CTRL_,CLASS_ABBR_CODE_,CLASS_CODE_,CLASS_NAME_,COMPANY_ID_,CREATE_BY_,CREATE_DATA_,CREATE_DEP_ID_,DATA_SOURCE_,DATA_TYPE_,DELETED_,DICT_VALUE_,ID_,INFO_STAGE_,IS_SHOW_,KEY_POINT_,POINT_ALIAS_,POINT_CODE_,POINT_NAME_,POINT_STATUS_,POINT_TYPE_,REMARK_,SCENE_CODE_,SCENE_NAME_,SORT_NUM_,STANDARD_STATUS_,SYS_CODE_,SYS_NAME_,TENANT_ID_,UNIT_,UPDATE_BY_,VALUE_RANGE_,PROJECT_ID_
+        from w_config_point
         <where>
             <if test="@rx.Ognl@isNotEmpty(w.whereSql)">
                 ${w.whereSql}
@@ -50,20 +52,16 @@
             ORDER BY ${w.orderBySql}
         </if>
         <if test="@rx.Ognl@isEmpty(w.orderBySql)">
-            ORDER BY  ID_ DESC
+            ORDER BY ID_ DESC
         </if>
     </select>
 
-    <select id="findConfigPointList" resultType="com.redxun.dict.core.entity.ConfigPoint" parameterType="com.redxun.dict.core.dto.ConfigPointQueryDto">
-        select * from w_config_point where 1=1
-        <choose>
-            <when test="versionId != null and versionId != ''">
-                AND VERSION_ID_ = #{versionId}
-            </when>
-            <otherwise>
-                AND VERSION_ID_ = (<include refid="getLatestVersionId"></include>)
-            </otherwise>
-        </choose>
+    <select id="findConfigPointList" resultType="com.redxun.dict.core.entity.ConfigPoint"
+            parameterType="com.redxun.dict.core.dto.ConfigPointQueryDto">
+        select * from w_config_point where
+        <if test="projectId != null">
+            PROJECT_ID_ = #{projectId}
+        </if>
         <if test="pointType != null">
             AND POINT_TYPE_ = #{pointType}
         </if>
@@ -90,15 +88,14 @@
     </select>
 
 
-
-    <sql id="getLatestVersionId">
-        SELECT ID_
-        FROM w_config_version
-        WHERE GROUP_CODE_ = #{groupCode}
-          AND PROJECT_ID_ = #{projectId}
-          AND TYPE_ = 'config_obj_infopoint'
-        ORDER BY VERSION_ DESC LIMIT 1
-    </sql>
+    <!--    <sql id="getLatestVersionId">-->
+    <!--        SELECT ID_-->
+    <!--        FROM w_config_version-->
+    <!--        WHERE GROUP_CODE_ = #{groupCode}-->
+    <!--          AND PROJECT_ID_ = #{projectId}-->
+    <!--          AND TYPE_ = 'config_obj_infopoint'-->
+    <!--        ORDER BY VERSION_ DESC LIMIT 1-->
+    <!--    </sql>-->
 
 </mapper>
 

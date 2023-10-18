@@ -40,7 +40,9 @@ public class ConfigSysModule extends BaseExtEntity<java.lang.String> {
     //主键
     @TableId(value = "ID_", type = IdType.INPUT)
     private String id;
-
+    //项目id
+    @TableField(value = "PROJECT_ID_")
+    private String projectId;
     //产品模块名称
     @TableField(value = "SCENE_NAME_")
     private String sceneName;
@@ -77,9 +79,6 @@ public class ConfigSysModule extends BaseExtEntity<java.lang.String> {
     //是否有效（0：无效 1：有效）
     @TableField(value = "DELETED_")
     private Integer deleted;
-    //config_project_version表ID
-    @TableField(value = "VERSION_ID_")
-    private String versionId;
     //顺序
     @TableField(value = "SORT_NUM_")
     private Integer sortNum;
