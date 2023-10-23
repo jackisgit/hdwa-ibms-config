@@ -100,7 +100,7 @@ public class ConfigSysModuleController extends BaseController<ConfigSysModule> {
     @MethodDefine(title = "根据产品模块编码查询指定项目已配置的最新版本有效设备类型", path = "/listByParams", method = HttpMethodConstants.GET,
             params = {@ParamDefine(title = "查询条件", varName = "configPointQueryDto")})
     @ApiOperation(value = "根据产品模块编码查询指定项目已配置的最新版本有效设备类型", notes = "根据产品模块编码查询指定项目已配置的最新版本有效设备类型")
-    @GetMapping(value = "/listByParams")
+    @PostMapping(value = "/listByParams")
     public List<ConfigSysModuleDto> listProjectModuleByParams(@RequestBody GroupProjectParam groupProjectParam) {
         List<ConfigSysModule> list = configSysModuleService.listProjectModuleByParams(groupProjectParam);
         return new ListConverterUtils(ConfigSysModuleDto.class).converterList(list);
