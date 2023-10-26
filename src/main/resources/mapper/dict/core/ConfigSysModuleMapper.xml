@@ -70,20 +70,13 @@
         <if test="classCode != null and classCode != ''">
             AND CLASS_CODE_ = #{classCode}
         </if>
+        <if test="objType != null and objType != ''">
+            AND OBJ_TYPE_ = #{objType}
+        </if>
         GROUP BY CLASS_CODE_
         ORDER BY
         SORT_NUM_
     </select>
-
-    <!--    <sql id="getLatestVersionId">-->
-    <!--        SELECT ID_-->
-    <!--        FROM w_config_version-->
-    <!--        WHERE GROUP_CODE_ = #{groupCode}-->
-    <!--          AND PROJECT_ID_ = #{projectId}-->
-    <!--          AND TYPE_ = 'config_module_sys'-->
-    <!--        ORDER BY VERSION_ DESC LIMIT 1-->
-    <!--    </sql>-->
-
 
 </mapper>
 
