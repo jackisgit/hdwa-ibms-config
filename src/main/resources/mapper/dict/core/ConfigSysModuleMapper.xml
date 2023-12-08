@@ -44,7 +44,7 @@
     </select>
 
     <select id="listProjectModule" resultType="com.redxun.dict.core.entity.ConfigSysModule">
-        SELECT SCENE_NAME_, SCENE_CODE_
+        SELECT SCENE_NAME_, SCENE_CODE_, CLASS_ABBR_CODE_
         FROM `w_config_sys_module`
         WHERE PROJECT_ID_ = #{projectId}
         AND OBJ_TYPE_="system"
