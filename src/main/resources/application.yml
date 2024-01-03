@@ -51,6 +51,8 @@ redxun:
   #    username: ${redxun.datasource.username}
   #    password: ${redxun.datasource.password}
   #聚合文档
+  #数据库sql日志
+  dblog: false
   swagger:
     enabled: true
     title: 机电通用配置服务
