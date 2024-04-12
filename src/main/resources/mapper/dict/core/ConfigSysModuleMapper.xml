@@ -73,6 +73,9 @@
         <if test="objType != null and objType != ''">
             AND OBJ_TYPE_ = #{objType}
         </if>
+        <if test="classAbbrCode!= null and classAbbrCode != ''">
+            AND CLASS_ABBR_CODE_ = #{classAbbrCode}
+        </if>
         GROUP BY CLASS_CODE_
         ORDER BY
         SORT_NUM_
