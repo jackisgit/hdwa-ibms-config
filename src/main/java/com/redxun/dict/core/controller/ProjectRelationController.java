@@ -45,6 +45,12 @@ public class ProjectRelationController extends BaseController<ProjectRelation> {
         return projectRelationService.getProjectRelationMap();
     }
 
+    @ApiOperation(value = "返回projectId 与 工程信息化ID对应关系", notes = "Map<projectId,plazaId>")
+    @GetMapping(value = "/getProjectToPlazaMap")
+    public Map<String, String> getProjectToPlazaMap() {
+        return projectRelationService.getPlazaRelationMap();
+    }
+
     @ApiOperation(value = "返回projectId 与 万达ID对应关系", notes = "返回projectId 与 万达ID对应关系")
     @GetMapping(value = "/getProjectInfo")
     public Map<String, String> getProjectRelationInfo(@RequestParam(value = "projectId") String projectId) {

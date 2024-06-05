@@ -47,6 +47,22 @@ public class ProjectRelationServiceImpl extends SuperServiceImpl<ProjectRelation
         return map;
     }
 
+    /**
+     * 获得plazaId
+     * @return
+     */
+    public Map<String, String> getPlazaRelationMap() {
+        Object value = redisTemplate.opsForValue().get("PROJECT_RELATION_PLAZA");
+        if (value != null) {
+            return JSON.parseObject(JSON.toJSONString(value), Map.class);
+        }
+
+        List<ProjectRelation> list = projectRelationMapper.selectList(new QueryWrapper<>());
+        Map<String, String> map = list.stream().collect(Collectors.toMap(ProjectRelation::getProjectId, ProjectRelation::getWdPlazaid));
+        redisTemplate.opsForValue().set("PROJECT_RELATION_PLAZA", map, 12, TimeUnit.HOURS);
+        return map;
+    }
+
     public Map<String, String> getProjectRelationInfo(String projectId) {
         ProjectRelation projectRelation = projectRelationMapper.selectById(projectId);
         if (projectRelation != null) {

@@ -33,14 +33,14 @@ public class ProjectRelation  extends BaseExtEntity<java.lang.String> {
     public ProjectRelation() {
     }
 
-    //博锐尚格项目id
+    //项目id
     @TableId(value = "project_id",type = IdType.INPUT)
 	private String projectId;
 
     //万达项目id
     @TableField(value = "wd_projectid")
     private String wdProjectid;
-    //万达广场ID
+    //工程信息化id
     @TableField(value = "wd_plazaid")
     private String wdPlazaid;
     //是否推送大数据(0:否 1:是)
